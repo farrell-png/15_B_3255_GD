@@ -1,0 +1,11 @@
+1. Pemrograman Defensif dan Custom Exception (instanceof)
+
+-Pemrograman Defensif: Wajib diterapkan sebelum operasi pengurangan saldo untuk memvalidasi tipe data dan nilai input di awal. Hal ini mencegah kerusakan integritas data (data corruption), seperti hasil perhitungan NaN, saldo bertambah karena input negatif, atau saldo minus akibat nominal melebihi batas.
+
+-Keuntungan Custom Exception (SaldoTidakCukupError) & instanceof: Memisahkan secara tegas antara kesalahan input teknis (validasi umum) dengan pelanggaran aturan bisnis (saldo kurang). Menggunakan instanceof memudahkan blok catch menentukan penanganan (recovery) yang spesifik sesuai jenis kesalahannya tanpa perlu mencocokkan teks pesan error secara manual.
+
+2. Eksekusi Blok finally dan Alasan throw error;
+
+-Eksekusi finally: Sesuai standar JavaScript, blok finally dirancang untuk menjamin eksekusi perintah pembersihan (cleanup) terlepas dari bagaimana blok try atau catch berakhir. Ketika throw error; dijalankan, penerusan error ke pemanggil di atasnya akan ditunda sementara hingga seluruh baris di dalam finally selesai dijalankan agar tidak terjadi kebocoran sumber daya (memory/connection leak).
+
+-Wajib throw error; (Bukan throw new Error(...)): Menggunakan throw error; mempertahankan stack trace dan tipe objek error asli dari titik kemunculan pertama (kirimDataServer), sehingga akar masalah tetap terlacak saat debugging. Sebaliknya, membuat new Error(...) akan menimpa jejak tumpukan asli dengan lokasi baru di dalam blok catch dan menghilangkan konteks asal kegagalan.
